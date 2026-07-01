@@ -1,0 +1,1403 @@
+<title>Only MuleSoft Launchpad</title>
+<style>
+  :root {
+    --ink: #0C1826;
+    --ink-2: #13253A;
+    --ink-3: #1C3550;
+    --paper: #F6F8FB;
+    --card: #FFFFFF;
+    --teal: #0E9AA7;
+    --teal-dark: #0B7C87;
+    --teal-soft: #E4F4F5;
+    --coral: #FF6A45;
+    --coral-dark: #E5502D;
+    --amber: #F2A93B;
+    --text: #1B2A3A;
+    --muted: #5A6B7E;
+    --faint: #8595A6;
+    --line: #E2E9F1;
+    --line-strong: #CBD6E2;
+    --good: #1E9D6B;
+    --warn: #C77C1E;
+    --crit: #D6455B;
+    --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "SFMono-Regular", "Cascadia Code", Consolas, "Liberation Mono", Menlo, monospace;
+    --wrap: 1120px;
+    --shadow: 0 1px 2px rgba(12,24,38,.04), 0 8px 24px rgba(12,24,38,.06);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *{transition:none!important;animation:none!important;} }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+  h1,h2,h3 { text-wrap: balance; margin: 0; }
+  a { color: var(--teal-dark); }
+
+  .eyebrow {
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    font-weight: 700; color: var(--teal-dark);
+  }
+  .eyebrow.on-dark { color: #6FD3DA; }
+
+  /* ---------- NAV ---------- */
+  header.topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(12,24,38,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .topbar .wrap { display: flex; align-items: center; gap: 20px; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 11px; color: #fff; font-weight: 700; letter-spacing:.01em; white-space: nowrap; }
+  .brand .mark {
+    width: 30px; height: 30px; border-radius: 8px; flex: none;
+    background: linear-gradient(135deg, var(--teal), var(--coral));
+    display: grid; place-items: center; color: #fff; font-family: var(--font-display); font-size: 17px; font-weight: 700;
+  }
+  .brand small { display:block; font-weight:500; font-size:11px; color:#8FA3B7; letter-spacing:.02em; }
+  nav.tabs { margin-left: auto; display: flex; gap: 2px; flex-wrap: wrap; }
+  nav.tabs button {
+    font-family: var(--font-ui); font-size: 13.5px; font-weight: 600;
+    color: #A9BACb; background: transparent; border: 0; cursor: pointer;
+    padding: 8px 13px; border-radius: 8px; transition: all .15s;
+  }
+  nav.tabs button:hover { color: #fff; background: rgba(255,255,255,.07); }
+  nav.tabs button.active { color: var(--ink); background: #fff; }
+  nav.tabs button:focus-visible, .track-card:focus-visible, .qa button:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+
+  /* ---------- SECTIONS ---------- */
+  section.view { display: none; }
+  section.view.active { display: block; animation: fade .4s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .section-head { padding: 54px 0 8px; }
+  .section-head h2 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin-top: 10px; }
+  .section-head p.lead { color: var(--muted); font-size: 17px; max-width: 60ch; margin-top: 14px; }
+
+  /* ---------- HERO ---------- */
+  .hero { background: radial-gradient(1200px 500px at 78% -10%, #1B3B57 0%, var(--ink) 55%); color: #EAF1F8; padding: 60px 0 72px; }
+  .hero .grid { display: grid; grid-template-columns: 1.35fr .9fr; gap: 48px; align-items: center; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(34px, 5.2vw, 58px); line-height: 1.04; letter-spacing: -.01em; }
+  .hero h1 em { color: var(--coral); font-style: normal; }
+  .hero p.sub { color: #B7C7D8; font-size: 18px; margin: 20px 0 0; max-width: 52ch; }
+  .story {
+    font-family: var(--font-display); font-size: 18px; line-height: 1.55; color: #D7E3EF;
+    border-left: 3px solid var(--coral); padding: 4px 0 4px 20px; margin: 28px 0 0; font-style: italic;
+  }
+  .stat-row { display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap; }
+  .stat b { font-family: var(--font-display); font-size: 30px; color: #fff; display: block; line-height: 1; }
+  .stat span { font-size: 12.5px; color: #90A6BB; letter-spacing: .03em; }
+
+  /* progress ring card */
+  .ring-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 28px; text-align: center; }
+  .ring-wrap { position: relative; width: 168px; height: 168px; margin: 4px auto 8px; }
+  .ring-wrap svg { transform: rotate(-90deg); }
+  .ring-wrap .pct { position: absolute; inset: 0; display: grid; place-content: center; }
+  .ring-wrap .pct b { font-family: var(--font-display); font-size: 40px; color: #fff; line-height: 1; }
+  .ring-wrap .pct span { font-size: 12px; color: #90A6BB; letter-spacing: .06em; text-transform: uppercase; }
+  .ring-card p { color: #B7C7D8; font-size: 13.5px; margin: 6px 0 0; }
+  .ring-legend { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; text-align: left; }
+  .ring-legend .li { display: flex; justify-content: space-between; font-size: 13px; color: #C6D4E2; }
+  .ring-legend .li b { color: #fff; font-variant-numeric: tabular-nums; }
+
+  /* role path cards */
+  .paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: -34px; position: relative; z-index: 2; }
+  .path {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 20px;
+    box-shadow: var(--shadow); cursor: pointer; transition: transform .18s, box-shadow .18s, border-color .18s;
+  }
+  .path:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(12,24,38,.12); border-color: var(--teal); }
+  .path .tag { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .path h3 { font-family: var(--font-display); font-size: 22px; margin: 10px 0 6px; }
+  .path p { color: var(--muted); font-size: 14px; margin: 0; }
+  .path .go { margin-top: 16px; font-size: 13px; font-weight: 700; color: var(--coral-dark); }
+  .path.dev { border-top: 4px solid var(--teal); } .path.dev .tag { color: var(--teal-dark); }
+  .path.pre { border-top: 4px solid var(--coral); } .path.pre .tag { color: var(--coral-dark); }
+  .path.con { border-top: 4px solid var(--amber); } .path.con .tag { color: var(--warn); }
+
+  /* ---------- MODULE / TRACK ---------- */
+  .callout { background: var(--teal-soft); border: 1px solid #BDE6E9; border-radius: 14px; padding: 18px 20px; margin: 22px 0; color: #124E53; font-size: 14.5px; }
+  .callout b { color: #0A3B3F; }
+
+  .modules { display: flex; flex-direction: column; gap: 14px; margin: 26px 0 10px; }
+  .module { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+  .module > .m-head {
+    display: flex; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer; user-select: none;
+  }
+  .m-head:hover { background: #FBFCFE; }
+  .m-num { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: #fff; background: var(--ink-3); width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+  .m-title { font-weight: 700; font-size: 16px; flex: 1; }
+  .m-title small { display:block; font-weight: 500; font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .m-chev { color: var(--faint); transition: transform .2s; flex: none; }
+  .module.open .m-chev { transform: rotate(90deg); }
+  .m-body { display: none; padding: 4px 20px 22px 64px; border-top: 1px solid var(--line); }
+  .module.open .m-body { display: block; }
+  .m-body h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--teal-dark); margin: 16px 0 8px; }
+  .m-body ul { margin: 0; padding-left: 18px; }
+  .m-body li { margin: 5px 0; color: #33465A; }
+  .m-body li b { color: var(--text); }
+
+  .check { display: flex; align-items: center; gap: 8px; }
+  .check input { width: 18px; height: 18px; accent-color: var(--teal); flex: none; cursor: pointer; }
+
+  /* resource chips */
+  .res { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .res a {
+    display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+    background: #FFF3F0; border: 1px solid #FFD6CB; color: var(--coral-dark);
+    font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 20px; transition: background .15s;
+  }
+  .res a:hover { background: #FFE7E0; }
+  .res a::before { content: "▶"; font-size: 8px; }
+  .res a.doc { background: var(--teal-soft); border-color:#BDE6E9; color: var(--teal-dark); }
+  .res a.doc::before { content: "🔗"; font-size: 10px; }
+
+  /* pillar / value grid for presales & consultant */
+  .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 16px; margin: 22px 0; }
+  .vcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
+  .vcard h3 { font-size: 16px; margin-bottom: 8px; }
+  .vcard p { color: var(--muted); font-size: 14px; margin: 0; }
+  .vcard .icn { width: 38px; height: 38px; border-radius: 10px; display:grid; place-items:center; font-size: 18px; margin-bottom: 12px; background: var(--teal-soft); }
+
+  table.compare { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin: 20px 0; }
+  table.compare th, table.compare td { text-align: left; padding: 12px 15px; border-bottom: 1px solid var(--line); }
+  table.compare th { background: #F0F4F9; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  table.compare tr:last-child td { border-bottom: 0; }
+  table.compare td:first-child { font-weight: 600; }
+
+  /* script / talk track blocks */
+  .talk { background: #FFFCF5; border: 1px solid #F3E3C4; border-left: 4px solid var(--amber); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .talk .who { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--warn); }
+  .talk p { margin: 6px 0 0; font-size: 14.5px; }
+
+  /* ---------- Q&A ---------- */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0 20px; align-items: center; }
+  .filters .lbl { font-size: 13px; color: var(--muted); margin-right: 4px; }
+  .filters button {
+    font-family: var(--font-ui); font-size: 13px; font-weight: 600; cursor: pointer;
+    padding: 7px 14px; border-radius: 20px; border: 1px solid var(--line-strong); background: #fff; color: var(--muted);
+    transition: all .15s;
+  }
+  .filters button:hover { border-color: var(--teal); color: var(--teal-dark); }
+  .filters button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .qa { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; box-shadow: var(--shadow); overflow: hidden; }
+  .qa > button {
+    width: 100%; text-align: left; background: none; border: 0; cursor: pointer; font-family: var(--font-ui);
+    padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start;
+  }
+  .qa > button:hover { background: #FBFCFE; }
+  .qa .q { font-weight: 600; font-size: 15.5px; flex: 1; color: var(--text); }
+  .qa .roles { display: flex; gap: 5px; margin-top: 8px; flex-wrap: wrap; }
+  .rpill { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; }
+  .rpill.dev { background: var(--teal-soft); color: var(--teal-dark); }
+  .rpill.pre { background: #FFECE6; color: var(--coral-dark); }
+  .rpill.con { background: #FCF1DC; color: var(--warn); }
+  .qa .ans { display: none; padding: 4px 20px 20px 20px; border-top: 1px solid var(--line); color: #33465A; font-size: 14.5px; }
+  .qa.open .ans { display: block; }
+  .qa .ans h5 { margin: 14px 0 4px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--teal-dark); }
+  .qa .ans p { margin: 8px 0; }
+  .qa .ans ul { margin: 8px 0; padding-left: 20px; }
+  .qa .ans li { margin: 4px 0; }
+  .qa .plus { font-size: 20px; color: var(--teal); flex: none; line-height: 1.2; transition: transform .2s; }
+  .qa.open .plus { transform: rotate(45deg); }
+  .qa[hidden] { display: none; }
+
+  /* ---------- CHEATSHEET ---------- */
+  .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin: 24px 0; }
+  .cheat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
+  .cheat h3 { font-size: 15px; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .cheat h3 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+  pre { margin: 0; background: var(--ink); color: #D8E6F0; border-radius: 10px; padding: 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; }
+  pre .k { color: #6FD3DA; } pre .s { color: #F2A93B; } pre .c { color: #7C90A5; font-style: italic; }
+  .cheat table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .cheat table td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .cheat table td:first-child { font-family: var(--font-mono); color: var(--teal-dark); white-space: nowrap; padding-right: 12px; font-size: 12.5px; }
+  .cheat table tr:last-child td { border-bottom: 0; }
+  .kv b { color: var(--text); }
+
+  /* ---------- FOOTER ---------- */
+  footer { background: var(--ink); color: #8FA3B7; padding: 40px 0; margin-top: 64px; font-size: 13.5px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+  footer b { color: #fff; }
+  .reset-btn { background: transparent; border: 1px solid rgba(255,255,255,.2); color: #B7C7D8; font-size: 12.5px; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-family: var(--font-ui); }
+  .reset-btn:hover { border-color: var(--coral); color: #fff; }
+
+  @media (max-width: 860px) {
+    .hero .grid { grid-template-columns: 1fr; gap: 32px; }
+    .paths { grid-template-columns: 1fr; margin-top: 24px; }
+    nav.tabs { display: none; }
+    .mobile-select { display: block; }
+  }
+  .mobile-select { display: none; margin-left: auto; }
+  .mobile-select select { font-family: var(--font-ui); font-size: 14px; padding: 8px 12px; border-radius: 8px; border: 0; background: #fff; color: var(--ink); font-weight: 600; }
+
+  /* ---------- CURATED VIDEOS ---------- */
+  .curated { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 14px; margin: 18px 0 8px; }
+  .cvid {
+    display: flex; gap: 13px; align-items: flex-start; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 15px 16px;
+    box-shadow: var(--shadow); transition: transform .15s, border-color .15s;
+  }
+  .cvid:hover { transform: translateY(-3px); border-color: var(--coral); }
+  .cvid .play { width: 42px; height: 42px; border-radius: 10px; flex: none; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg,#FF6A45,#E5502D); font-size: 15px; }
+  .cvid .ct { font-weight: 700; font-size: 14.5px; line-height: 1.3; }
+  .cvid .cby { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .cvid .cby b { color: var(--teal-dark); }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid { display: flex; flex-direction: column; gap: 16px; margin: 24px 0 10px; }
+  .pcard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+  .pcard .p-top { display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; }
+  .pcard .p-badge { width: 44px; height: 44px; border-radius: 12px; flex: none; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; color: #fff; font-size: 18px; }
+  .lvl-1 { background: var(--good); } .lvl-2 { background: var(--teal); } .lvl-3 { background: var(--amber); } .lvl-4 { background: var(--coral); } .lvl-5 { background: var(--ink-3); }
+  .pcard h3 { font-family: var(--font-display); font-size: 20px; }
+  .pcard .p-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 7px; }
+  .p-chip { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 9px; border-radius: 6px; background: #EEF3F8; color: var(--muted); }
+  .p-chip.diff { background: #FCF1DC; color: var(--warn); }
+  .pcard .p-goal { color: var(--muted); font-size: 14.5px; margin: 6px 0 0; }
+  .pcard .p-body { padding: 0 22px 20px 82px; }
+  .pcard .p-body h4 { font-size: 12.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--teal-dark); margin: 14px 0 6px; }
+  .pcard .p-body ol { margin: 0; padding-left: 20px; } .pcard .p-body ol li { margin: 5px 0; color: #33465A; }
+  .pcard .p-skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pcard .p-skills span { font-size: 12px; background: var(--teal-soft); color: var(--teal-dark); padding: 3px 9px; border-radius: 14px; font-weight: 600; }
+  .p-done { margin-left: auto; }
+
+  /* ---------- MOCK INTERVIEW ---------- */
+  .mock-shell { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 28px; margin: 24px 0; }
+  .mock-setup { text-align: center; }
+  .mock-setup h3 { font-family: var(--font-display); font-size: 24px; margin-bottom: 6px; }
+  .mock-setup p { color: var(--muted); max-width: 46ch; margin: 0 auto 20px; }
+  .mock-roles { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+  .mock-roles button { font-family: var(--font-ui); font-size: 14px; font-weight: 600; cursor: pointer; padding: 10px 18px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: #fff; color: var(--muted); transition: all .15s; }
+  .mock-roles button:hover { border-color: var(--teal); color: var(--teal-dark); }
+  .mock-roles button.sel { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn-primary { font-family: var(--font-ui); font-size: 15px; font-weight: 700; cursor: pointer; padding: 12px 26px; border-radius: 10px; border: 0; background: var(--coral); color: #fff; transition: background .15s; }
+  .btn-primary:hover { background: var(--coral-dark); }
+  .btn-ghost { font-family: var(--font-ui); font-size: 14px; font-weight: 600; cursor: pointer; padding: 10px 20px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: #fff; color: var(--text); }
+  .btn-ghost:hover { border-color: var(--teal); }
+  .mock-live .m-bar { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+  .m-progresswrap { flex: 1; height: 8px; background: #EEF3F8; border-radius: 6px; overflow: hidden; min-width: 140px; }
+  .m-progressfill { height: 100%; background: var(--teal); width: 0%; transition: width .3s; }
+  .m-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .m-timer { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--ink); background: #EEF3F8; padding: 5px 12px; border-radius: 8px; font-variant-numeric: tabular-nums; }
+  .m-timer.warn { background: #FCE9CE; color: var(--warn); }
+  .m-timer.crit { background: #FBE0E4; color: var(--crit); }
+  .m-question { font-family: var(--font-display); font-size: clamp(20px,2.6vw,26px); line-height: 1.25; margin: 8px 0 4px; }
+  .m-roletag { margin-bottom: 18px; }
+  .m-answer { display: none; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin: 16px 0; color: #33465A; font-size: 14.5px; }
+  .m-answer.show { display: block; animation: fade .3s; }
+  .m-answer h5 { margin: 12px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--teal-dark); }
+  .m-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  .m-rate { display: none; gap: 8px; flex-wrap: wrap; }
+  .m-rate.show { display: flex; }
+  .m-rate .lbl { font-size: 13px; color: var(--muted); align-self: center; margin-right: 2px; }
+  .rate-btn { font-family: var(--font-ui); font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 9px 16px; border-radius: 9px; border: 0; color: #fff; }
+  .rate-btn.got { background: var(--good); } .rate-btn.part { background: var(--warn); } .rate-btn.miss { background: var(--crit); }
+  .rate-btn:hover { filter: brightness(1.08); }
+  /* mock summary */
+  .mock-done { text-align: center; }
+  .score-ring { font-family: var(--font-display); font-size: 54px; color: var(--ink); line-height: 1; margin: 6px 0; }
+  .score-ring small { font-size: 20px; color: var(--muted); }
+  .verdict { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .revisit { text-align: left; margin: 20px auto 0; max-width: 620px; }
+  .revisit h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--crit); margin-bottom: 8px; }
+  .revisit ul { margin: 0; padding-left: 20px; } .revisit li { margin: 5px 0; color: #33465A; font-size: 14px; }
+
+  /* ---------- FLASHCARDS ---------- */
+  .fc-toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 22px 0 8px; }
+  .fc-toolbar .hint { font-size: 13px; color: var(--muted); }
+  .flashcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 16px; margin: 18px 0; }
+  .flashcard { perspective: 1200px; height: 172px; cursor: pointer; background: none; border: 0; padding: 0; font-family: var(--font-ui); text-align: left; }
+  .fc-inner { position: relative; width: 100%; height: 100%; transition: transform .55s; transform-style: preserve-3d; }
+  .flashcard.flipped .fc-inner { transform: rotateY(180deg); }
+  .fc-front, .fc-back { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 15px; padding: 18px; display: flex; flex-direction: column; box-shadow: var(--shadow); }
+  .fc-front { background: var(--card); border: 1px solid var(--line); }
+  .fc-back { background: var(--ink); color: #EAF1F8; transform: rotateY(180deg); border: 1px solid var(--ink); }
+  .fc-cat { font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--coral-dark); }
+  .fc-back .fc-cat { color: #FF8E72; }
+  .fc-q { font-family: var(--font-display); font-size: 17px; line-height: 1.25; margin-top: 8px; flex: 1; display: flex; align-items: center; }
+  .fc-a { font-size: 13.5px; line-height: 1.5; margin-top: 8px; flex: 1; overflow-y: auto; }
+  .fc-a b { color: #6FD3DA; }
+  .fc-flip-hint { font-size: 11px; color: var(--faint); margin-top: auto; }
+  .fc-back .fc-flip-hint { color: #6B8299; }
+
+  @media print {
+    header.topbar, footer, nav.tabs, .mobile-select, .no-print, .section-head .lead, .fc-toolbar { display: none !important; }
+    body { background: #fff; font-size: 11px; }
+    section.view { display: none !important; }
+    section#flashcards { display: block !important; }
+    .wrap { max-width: none; padding: 0; }
+    .section-head { padding: 0 0 10px; }
+    .flashcards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .flashcard { height: auto; page-break-inside: avoid; break-inside: avoid; }
+    .fc-inner { transform: none !important; height: auto; }
+    .fc-front, .fc-back { position: static !important; -webkit-backface-visibility: visible !important; backface-visibility: visible !important; transform: none !important; box-shadow: none !important; margin-bottom: 6px; }
+    .fc-front { border: 1px solid #bbb; }
+    .fc-back { background: #fff !important; color: #111 !important; border: 1px dashed #999; }
+    .fc-back .fc-cat { color: #b0432a !important; } .fc-a b { color: #0B7C87 !important; }
+    .fc-flip-hint { display: none; }
+  }
+</style>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">M</span>
+      <span>Only MuleSoft Launchpad<small>From QA veteran to MuleSoft pro</small></span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-view="home" class="active">Roadmap</button>
+      <button data-view="dev">Developer</button>
+      <button data-view="presales">PreSales</button>
+      <button data-view="consultant">Consultant</button>
+      <button data-view="projects">Projects</button>
+      <button data-view="mock">Mock</button>
+      <button data-view="interview">Q&amp;A</button>
+      <button data-view="flashcards">Flashcards</button>
+      <button data-view="cheat">Cheatsheet</button>
+    </nav>
+    <div class="mobile-select">
+      <select id="mobileNav" aria-label="Choose section">
+        <option value="home">Roadmap</option>
+        <option value="dev">Developer</option>
+        <option value="presales">PreSales</option>
+        <option value="consultant">Consultant</option>
+        <option value="projects">Mini-Projects</option>
+        <option value="mock">Mock Interview</option>
+        <option value="interview">Interview Q&amp;A</option>
+        <option value="flashcards">Flashcards</option>
+        <option value="cheat">Cheatsheet</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HOME ============ -->
+<section class="view active" id="home">
+  <div class="hero">
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow on-dark">The comeback plan</span>
+        <h1>Ten years of testing.<br>Now let's build an <em>application network.</em></h1>
+        <p class="sub">One platform to take Savi from zero MuleSoft to interview-ready — as a developer, a presales consultant, or a delivery consultant.</p>
+        <p class="story">"I know how software breaks. Now I'm learning how software connects — and I'm turning an 8-year gap into a fresh, focused start."</p>
+        <div class="stat-row">
+          <div class="stat"><b>10 yrs</b><span>QA &amp; testing depth</span></div>
+          <div class="stat"><b>3</b><span>target career tracks</span></div>
+          <div class="stat"><b>0→hero</b><span>MuleSoft from scratch</span></div>
+        </div>
+      </div>
+      <div class="ring-card">
+        <span class="eyebrow on-dark">Your progress</span>
+        <div class="ring-wrap">
+          <svg width="168" height="168" viewBox="0 0 168 168">
+            <circle cx="84" cy="84" r="74" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="14"/>
+            <circle id="ringFill" cx="84" cy="84" r="74" fill="none" stroke="var(--coral)" stroke-width="14"
+              stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465"/>
+          </svg>
+          <div class="pct"><div><b id="pctNum">0</b><span>% complete</span></div></div>
+        </div>
+        <p>Tick modules as you master them — progress is saved on this device.</p>
+        <div class="ring-legend">
+          <div class="li"><span>Developer track</span><b id="lgDev">0 / 0</b></div>
+          <div class="li"><span>PreSales track</span><b id="lgPre">0 / 0</b></div>
+          <div class="li"><span>Consultant track</span><b id="lgCon">0 / 0</b></div>
+          <div class="li"><span>Hands-on projects</span><b id="lgProj">0 / 0</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="paths">
+      <div class="path dev" data-goto="dev" tabindex="0" role="button">
+        <span class="tag">Track 01</span>
+        <h3>MuleSoft Developer</h3>
+        <p>Anypoint Studio, DataWeave, API-led connectivity, deployment &amp; MUnit — build real integrations from scratch.</p>
+        <div class="go">Start building →</div>
+      </div>
+      <div class="path pre" data-goto="presales" tabindex="0" role="button">
+        <span class="tag">Track 02</span>
+        <h3>PreSales Consultant</h3>
+        <p>Positioning, value proposition, discovery, demos and objection handling for the Anypoint Platform.</p>
+        <div class="go">Learn to sell the value →</div>
+      </div>
+      <div class="path con" data-goto="consultant" tabindex="0" role="button">
+        <span class="tag">Track 03</span>
+        <h3>Delivery Consultant</h3>
+        <p>Catalyst methodology, C4E operating model, solution design and stakeholder leadership.</p>
+        <div class="go">Lead the delivery →</div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <span class="eyebrow">How to use this</span>
+      <h2>A four-step study loop</h2>
+      <p class="lead">Savi's edge is that she already thinks in requirements, edge cases and quality gates. This plan channels that into MuleSoft fluency.</p>
+    </div>
+    <div class="grid-cards">
+      <div class="vcard"><div class="icn">📚</div><h3>1 · Learn the concept</h3><p>Work through each module's key ideas and watch the linked tutorials for the visual walkthrough.</p></div>
+      <div class="vcard"><div class="icn">🛠️</div><h3>2 · Build it</h3><p>Recreate every flow in Anypoint Studio. Reading MuleSoft ≠ knowing MuleSoft — muscle memory wins interviews.</p></div>
+      <div class="vcard"><div class="icn">🗣️</div><h3>3 · Say it out loud</h3><p>Answer the interview questions aloud using the suggested responses as scaffolding, not scripts.</p></div>
+      <div class="vcard"><div class="icn">✅</div><h3>4 · Track &amp; review</h3><p>Tick modules as you finish, revisit the cheatsheet the night before, and keep the ring at 100%.</p></div>
+    </div>
+    <div class="callout" style="margin-bottom:40px">
+      <b>Leverage your background.</b> Your testing years are an asset, not a gap-filler. In every interview, connect MuleSoft to what you already own: MUnit ↔ test automation, API design ↔ contract testing, error handling ↔ negative test cases, monitoring ↔ quality gates. That story makes your 8-year break irrelevant.
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEVELOPER ============ -->
+<section class="view" id="dev">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Track 01</span>
+      <h2>Become a MuleSoft Developer</h2>
+      <p class="lead">A from-scratch curriculum aligned to the MuleSoft Certified Developer – Level 1 (MCD) exam and to what senior-developer interviews actually probe. Follow it top to bottom.</p>
+    </div>
+    <div class="callout"><b>Setup first:</b> Create a free <a href="https://anypoint.mulesoft.com/" target="_blank" rel="noopener">Anypoint Platform</a> trial account and install <a href="https://www.mulesoft.com/lp/dl/studio" target="_blank" rel="noopener">Anypoint Studio</a>. Everything below is meant to be built, not just read.</p></div>
+    <div class="modules" id="devModules"></div>
+    <div class="section-head" style="padding-top:34px"><h2 style="font-size:24px">Curated deep-dives &amp; full courses</h2><p class="lead">Hand-picked creators the MuleSoft community relies on. Each link opens the creator's best-matching content.</p></div>
+    <div class="curated" id="devCurated"></div>
+  </div>
+</section>
+
+<!-- ============ PRESALES ============ -->
+<section class="view" id="presales">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Track 02</span>
+      <h2>PreSales: Positioning &amp; Value Proposition</h2>
+      <p class="lead">PreSales (Solution Consulting) is where technical credibility meets business storytelling. You demo the platform, quantify the value, and answer "why MuleSoft, why now" — for architects and CIOs alike.</p>
+    </div>
+
+    <div class="callout"><b>The one-sentence pitch to memorise:</b> "MuleSoft turns every system, data source and device into a reusable API, so organisations build an <b>application network</b> that lets them deliver projects faster today <em>and</em> compound that speed on every future project."</div>
+
+    <div class="section-head" style="padding-top:20px"><h2 style="font-size:24px">The value story, in four moves</h2></div>
+    <div class="grid-cards">
+      <div class="vcard"><div class="icn">🔌</div><h3>API-led connectivity</h3><p>Three tiers — <b>System</b>, <b>Process</b> and <b>Experience</b> APIs — decouple systems from channels so teams reuse instead of rebuild.</p></div>
+      <div class="vcard"><div class="icn">🕸️</div><h3>The application network</h3><p>Each API is a reusable building block. The 2nd project reuses the 1st; delivery speed compounds over time.</p></div>
+      <div class="vcard"><div class="icn">⚡</div><h3>Speed &amp; agility</h3><p>Typical proof points: faster time-to-market, higher reuse rates and reduced project delivery cost after the network matures.</p></div>
+      <div class="vcard"><div class="icn">🛡️</div><h3>One platform, governed</h3><p>Design, build, deploy, manage, secure — plus API governance and Universal API Management across any gateway.</p></div>
+    </div>
+
+    <div class="section-head" style="padding-top:24px"><h2 style="font-size:24px">Discovery: questions that uncover value</h2>
+    <p class="lead">Great presales is 70% listening. Lead with questions that expose pain and quantify impact.</p></div>
+    <div class="grid-cards">
+      <div class="vcard"><h3>Uncover the pain</h3><p>"How long does a typical integration take today? How many point-to-point connections do you maintain?"</p></div>
+      <div class="vcard"><h3>Quantify it</h3><p>"What does a delayed launch cost you? How much developer time goes to maintaining existing integrations vs. new value?"</p></div>
+      <div class="vcard"><h3>Find the champion</h3><p>"Who owns the API strategy? Is there an appetite for reuse and a Center for Enablement (C4E)?"</p></div>
+      <div class="vcard"><h3>Map the decision</h3><p>Qualify with MEDDIC: Metrics, Economic buyer, Decision criteria, Decision process, Identify pain, Champion.</p></div>
+    </div>
+
+    <div class="section-head" style="padding-top:24px"><h2 style="font-size:24px">Objection handling — talk tracks</h2></div>
+    <div class="talk"><div class="who">Objection · "We can just build this in-house / with open source."</div>
+      <p>"You absolutely can — and many teams start there. The question is total cost of ownership. Hand-coded integrations become the maintenance burden that slows your next project. MuleSoft gives you reusable assets, built-in operations, security and monitoring, so your engineers spend time on new value, not plumbing."</p></div>
+    <div class="talk"><div class="who">Objection · "It's expensive."</div>
+      <p>"Let's compare against the fully-loaded cost of the alternative — developer time, maintenance, and the revenue delay of slower delivery. The application network model means each API is reused, so cost-per-integration falls as adoption grows. I'd love to build a simple ROI view with your numbers."</p></div>
+    <div class="talk"><div class="who">Objection · "How is this different from Boomi / Apigee / Workato?"</div>
+      <p>"MuleSoft is a single platform spanning full-lifecycle API management <em>and</em> integration — design, build, deploy, secure and govern. It's strongest where you need enterprise-grade reuse, an application-network strategy, and deep Salesforce alignment, rather than only lightweight iPaaS automation."</p></div>
+
+    <div class="section-head" style="padding-top:24px"><h2 style="font-size:24px">Watch &amp; learn — PreSales</h2></div>
+    <div class="modules" id="preModules"></div>
+    <div class="section-head" style="padding-top:34px"><h2 style="font-size:24px">Curated deep-dives</h2></div>
+    <div class="curated" id="preCurated"></div>
+  </div>
+</section>
+
+<!-- ============ CONSULTANT ============ -->
+<section class="view" id="consultant">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Track 03</span>
+      <h2>Become a MuleSoft Consultant</h2>
+      <p class="lead">A consultant owns outcomes: translating business goals into a solution architecture, running delivery, and leaving the customer able to sustain it. It blends deep MuleSoft skill with methodology and stakeholder leadership.</p>
+    </div>
+
+    <div class="grid-cards">
+      <div class="vcard"><div class="icn">🧭</div><h3>MuleSoft Catalyst</h3><p>The delivery methodology across three pillars: <b>Business Outcomes</b>, <b>Technology Delivery</b> and <b>Organisational Enablement</b>. Know how to frame KPIs and outcomes, not just tasks.</p></div>
+      <div class="vcard"><div class="icn">🏛️</div><h3>C4E operating model</h3><p>A <b>Center for Enablement</b> productises APIs and drives reuse across teams. Consultants help stand it up and measure asset consumption.</p></div>
+      <div class="vcard"><div class="icn">📐</div><h3>Solution &amp; integration design</h3><p>Choose the right patterns — API-led layering, batch vs. real-time, orchestration vs. choreography, error &amp; retry strategy, sizing &amp; HA/DR.</p></div>
+      <div class="vcard"><div class="icn">🤝</div><h3>Stakeholder leadership</h3><p>Estimation, workshops, documentation, and managing expectations. Your QA background gives you natural rigour here.</p></div>
+    </div>
+
+    <div class="callout"><b>Consultant mindset shift for Savi:</b> As a tester you asked "does it work?" As a consultant you ask "does it deliver the outcome, sustainably, and can the customer run it after we leave?" Bring evidence, options and trade-offs to every conversation.</div>
+
+    <div class="section-head" style="padding-top:20px"><h2 style="font-size:24px">The consultant's toolkit</h2></div>
+    <div class="modules" id="conModules"></div>
+    <div class="section-head" style="padding-top:34px"><h2 style="font-size:24px">Curated deep-dives</h2></div>
+    <div class="curated" id="conCurated"></div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="view" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Learn by building</span>
+      <h2>Hands-on Mini-Project Track</h2>
+      <p class="lead">Reading about MuleSoft won't get Savi hired — building will. These five projects rise in difficulty and, taken together, become a portfolio you can talk through in any interview. Build each in Anypoint Studio, push to GitHub, and tick it off.</p>
+    </div>
+    <div class="callout"><b>How to use this:</b> Don't just make it work — make it <em>interview-ready</em>. For each project, be able to explain a design decision, a failure mode you handled, and how you'd test it. That narrative is what converts a demo into a job offer.</div>
+    <div class="proj-grid" id="projGrid"></div>
+  </div>
+</section>
+
+<!-- ============ INTERVIEW ============ -->
+<section class="view" id="interview">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Crack the interview</span>
+      <h2>Interview Questions &amp; Suggested Responses</h2>
+      <p class="lead">Filter by the role you're interviewing for. Each answer is a scaffold — say it in your own words, and swap in your own examples. Aim to sound like someone who has <em>built</em> and <em>owned</em>, not memorised.</p>
+    </div>
+    <div class="filters" id="qaFilters">
+      <span class="lbl">Show for:</span>
+      <button data-role="all" class="active">All roles</button>
+      <button data-role="dev">Senior Developer</button>
+      <button data-role="pre">PreSales Consultant</button>
+      <button data-role="con">Consultant</button>
+    </div>
+    <div id="qaList"></div>
+  </div>
+</section>
+
+<!-- ============ MOCK INTERVIEW ============ -->
+<section class="view" id="mock">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Practice under pressure</span>
+      <h2>Mock Interview Simulator</h2>
+      <p class="lead">Pick a role, and questions come one at a time on a timer — just like the real thing. Answer out loud <em>before</em> revealing the model answer, then rate yourself honestly. At the end you'll get a score and a list of exactly what to revisit.</p>
+    </div>
+
+    <div class="mock-shell">
+      <!-- SETUP -->
+      <div class="mock-setup" id="mockSetup">
+        <h3>Choose your interview</h3>
+        <p>Questions are drawn from the same bank as the Q&amp;A tab and shuffled fresh each round.</p>
+        <div class="mock-roles" id="mockRoles">
+          <button data-role="dev" class="sel">Senior Developer</button>
+          <button data-role="pre">PreSales Consultant</button>
+          <button data-role="con">Consultant</button>
+          <button data-role="all">Mixed (all roles)</button>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;justify-content:center;font-size:13.5px;color:var(--muted);margin-bottom:20px">
+          <input type="checkbox" id="mockTimer" checked style="width:17px;height:17px;accent-color:var(--teal)"> 90-second timer per question
+        </label>
+        <div><button class="btn-primary" id="mockStart">Start mock interview →</button></div>
+      </div>
+
+      <!-- LIVE -->
+      <div class="mock-live" id="mockLive" style="display:none">
+        <div class="m-bar">
+          <span class="m-count" id="mCount">Question 1 of 6</span>
+          <div class="m-progresswrap"><div class="m-progressfill" id="mFill"></div></div>
+          <span class="m-timer" id="mTimer">1:30</span>
+        </div>
+        <div class="m-roletag"><span class="rpill" id="mRolePill">Senior Dev</span></div>
+        <div class="m-question" id="mQ">…</div>
+        <div class="m-answer" id="mA"></div>
+        <div class="m-actions">
+          <button class="btn-ghost" id="mReveal">Reveal model answer</button>
+          <div class="m-rate" id="mRate">
+            <span class="lbl">How did you do?</span>
+            <button class="rate-btn got" data-r="got">✓ Nailed it</button>
+            <button class="rate-btn part" data-r="part">~ Partial</button>
+            <button class="rate-btn miss" data-r="miss">✕ Missed it</button>
+          </div>
+        </div>
+        <div style="margin-top:16px"><button class="btn-ghost" id="mQuit" style="font-size:13px;padding:7px 14px">End early</button></div>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="mock-done" id="mockDone" style="display:none">
+        <span class="eyebrow">Interview complete</span>
+        <div class="score-ring" id="mScore">0<small>/0</small></div>
+        <div class="verdict" id="mVerdict"></div>
+        <p style="color:var(--muted);margin:0 auto;max-width:44ch" id="mBreakdown"></p>
+        <div class="revisit" id="mRevisit"></div>
+        <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn-primary" id="mAgain">Run another round</button>
+          <button class="btn-ghost" id="mReview">Review full answers in Q&amp;A</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="view" id="flashcards">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Spaced repetition</span>
+      <h2>Printable Flashcards</h2>
+      <p class="lead">Tap a card to flip it. Quiz yourself on the term, then check the definition. Hit Print for a clean, double-sided-friendly sheet you can cut out and carry.</p>
+    </div>
+    <div class="fc-toolbar">
+      <button class="btn-primary no-print" id="fcPrint">🖨️ Print flashcards</button>
+      <button class="btn-ghost no-print" id="fcShuffle">🔀 Shuffle</button>
+      <button class="btn-ghost no-print" id="fcFlipAll">Flip all</button>
+      <span class="hint">Tip: use your browser's "Save as PDF" in the print dialog to keep a digital copy.</span>
+    </div>
+    <div class="flashcards" id="flashGrid"></div>
+  </div>
+</section>
+
+<!-- ============ CHEATSHEET ============ -->
+<section class="view" id="cheat">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Night-before reference</span>
+      <h2>The MuleSoft Cheatsheet</h2>
+      <p class="lead">Dense, scannable recall. If you can explain every card here in your own words, you're interview-ready.</p>
+    </div>
+    <div class="cheat-grid">
+
+      <div class="cheat">
+        <h3><span class="dot"></span>The Mule Event</h3>
+        <div class="kv" style="font-size:14px">
+          <p style="margin:0 0 8px"><b>Message</b> = Payload + Attributes.<br>Everything a flow processes travels inside a Mule Event.</p>
+        </div>
+        <table>
+          <tr><td>payload</td><td>The main data body being processed.</td></tr>
+          <tr><td>attributes</td><td>Metadata (e.g. HTTP headers, query params).</td></tr>
+          <tr><td>vars</td><td>Flow variables — scoped to the event.</td></tr>
+          <tr><td>error</td><td>Populated inside error handlers.</td></tr>
+        </table>
+      </div>
+
+      <div class="cheat">
+        <h3><span class="dot"></span>API-led Connectivity</h3>
+        <table>
+          <tr><td>Experience</td><td>Channel-specific API (mobile, web). Reshapes data per consumer.</td></tr>
+          <tr><td>Process</td><td>Orchestrates &amp; aggregates business logic across systems.</td></tr>
+          <tr><td>System</td><td>Unlocks a backend system (SAP, Salesforce, DB). Reusable.</td></tr>
+        </table>
+        <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Goal: decouple consumers from systems → maximise reuse.</p>
+      </div>
+
+      <div class="cheat">
+        <h3><span class="dot"></span>DataWeave essentials</h3>
+        <pre><span class="k">%dw</span> 2.0
+output application/json
+<span class="c">// map over an array</span>
+---
+payload <span class="k">map</span> (item, i) -&gt; {
+  id: item.id,
+  name: <span class="k">upper</span>(item.name)
+}</pre>
+      </div>
+
+      <div class="cheat">
+        <h3><span class="dot"></span>DataWeave operators</h3>
+        <table>
+          <tr><td>map</td><td>Transform each element of an array.</td></tr>
+          <tr><td>filter</td><td>Keep elements matching a condition.</td></tr>
+          <tr><td>reduce</td><td>Collapse an array to a single value.</td></tr>
+          <tr><td>pluck</td><td>Turn an object's keys/values into an array.</td></tr>
+          <tr><td>groupBy</td><td>Group array items by a key.</td></tr>
+          <tr><td>mapObject</td><td>Transform each key/value of an object.</td></tr>
+          <tr><td>++</td><td>Concatenate arrays/objects/strings.</td></tr>
+        </table>
+      </div>
+
+      <div class="cheat">
+        <h3><span class="dot"></span>Flow control components</h3>
+        <table>
+          <tr><td>Choice</td><td>if / else-if routing on conditions.</td></tr>
+          <tr><td>Scatter-Gather</td><td>Run routes in parallel, aggregate all results.</td></tr>
+          <tr><td>For Each</td><td>Iterate sequentially over a collection.</td></tr>
+          <tr><td>Parallel&nbsp;For&nbsp;Each</td><td>Iterate concurrently over batches.</td></tr>
+          <tr><td>Try</td><td>Scope with its own error handling.</td></tr>
+          <tr><td>Flow Ref</td><td>Call another flow/subflow synchronously.</td></tr>
+        </table>
+      </div>
+
+      <div class="cheat">
+        <h3><span class="dot"></span>Error handling</h3>
+        <table>
+          <tr><td>On Error Propagate</td><td>Runs handler, then <b>re-throws</b> — flow fails, error rolls up.</td></tr>
+          <tr><td>On Error Continue</td><td>Runs handler, <b>returns success</b> — flow completes with handler's result.</td></tr>
+          <tr><td>error.errorType</td><td>Namespace:IDENTIFIER, e.g. HTTP:NOT_FOUND.</td></tr>
+        </table>
+        <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Set a <b>Global Error Handler</b> for cross-cutting defaults.</p>
+      </div>
+
+      <div class="cheat">
+        <h3><span class="dot"></span>Deployment targets</h3>
+        <table>
+          <tr><td>CloudHub 2.0</td><td>MuleSoft-hosted iPaaS, containerised, auto-scaling.</td></tr>
+          <tr><td>Runtime Fabric</td><td>Run on your own cloud/K8s (RTF) — you manage infra.</td></tr>
+          <tr><td>Customer-hosted</td><td>On-prem Mule runtimes you fully control.</td></tr>
+          <tr><td>Flex Gateway</td><td>Ultrafast API gateway for any environment.</td></tr>
+        </table>
+      </div>
+
+      <div class="cheat">
+        <h3><span class="dot"></span>API management &amp; policies</h3>
+        <table>
+          <tr><td>RAML / OAS</td><td>API specification languages (design-first).</td></tr>
+          <tr><td>Exchange</td><td>Reusable asset marketplace (APIs, connectors, templates).</td></tr>
+          <tr><td>API Manager</td><td>Apply policies, SLA tiers, analytics to APIs.</td></tr>
+          <tr><td>Policies</td><td>Rate limiting, spike control, client-ID enforcement, OAuth 2.0, JWT.</td></tr>
+          <tr><td>Autodiscovery</td><td>Links a deployed Mule app to its API in API Manager.</td></tr>
+        </table>
+      </div>
+
+      <div class="cheat">
+        <h3><span class="dot"></span>Testing with MUnit</h3>
+        <pre><span class="c">// MUnit structure</span>
+<span class="k">Behavior</span>  → set up mocks &amp; call flow
+<span class="k">Execution</span> → run the flow under test
+<span class="k">Validation</span> → assert equals / that
+
+<span class="c">mock-when</span>  fake a connector's response
+<span class="c">assert-that</span> verify payload / attributes
+<span class="c">set-event</span>  craft the input event</pre>
+        <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Your QA edge — talk coverage %, mocking, CI integration.</p>
+      </div>
+
+      <div class="cheat">
+        <h3><span class="dot"></span>Batch &amp; reliability</h3>
+        <table>
+          <tr><td>Batch Job</td><td>Process large datasets in records &amp; steps (input, process, on-complete).</td></tr>
+          <tr><td>Watermark</td><td>Track last-processed value for incremental sync.</td></tr>
+          <tr><td>Object Store</td><td>Persist key/value state (watermarks, tokens).</td></tr>
+          <tr><td>Reconnection</td><td>Strategy for retrying failed connector connections.</td></tr>
+          <tr><td>Until Successful</td><td>Retry a scope until it succeeds or exhausts.</td></tr>
+        </table>
+      </div>
+
+      <div class="cheat">
+        <h3><span class="dot"></span>Config &amp; secrets</h3>
+        <table>
+          <tr><td>properties</td><td>Externalise config per environment (dev/test/prod).</td></tr>
+          <tr><td>Secure props</td><td>Encrypt sensitive values with the Secure Properties module.</td></tr>
+          <tr><td>mule-artifact.json</td><td>App descriptor — min Mule version, secure props, exported resources.</td></tr>
+          <tr><td>pom.xml</td><td>Maven build — dependencies &amp; deploy config.</td></tr>
+        </table>
+      </div>
+
+      <div class="cheat">
+        <h3><span class="dot"></span>Certifications ladder</h3>
+        <table>
+          <tr><td>MCD L1</td><td>Certified Developer – Level 1 (the entry cert to target first).</td></tr>
+          <tr><td>MCD L2</td><td>Developer – Level 2 (advanced dev topics).</td></tr>
+          <tr><td>MCPA</td><td>Certified Platform Architect – Level 1.</td></tr>
+          <tr><td>MCIA</td><td>Certified Integration Architect – Level 1.</td></tr>
+        </table>
+        <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Free training on <a href="https://trailhead.salesforce.com/" target="_blank" rel="noopener">Trailhead</a>.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Built for <b>Savi</b> — turning a QA career into a MuleSoft one. <br>Study loop: learn → build → say it out loud → track.</div>
+    <button class="reset-btn" id="resetBtn">Reset my progress</button>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- DATA ---------------- */
+  var yt = function (q) { return "https://www.youtube.com/results?search_query=" + encodeURIComponent(q); };
+
+  var devModules = [
+    { t: "Integration & the Anypoint Platform", s: "What problem MuleSoft solves and the lay of the land",
+      key: ["<b>Why integration?</b> Point-to-point sprawl vs. reusable APIs.",
+        "<b>Anypoint Platform</b> components: Design Center, Exchange, API Manager, Runtime Manager, Anypoint Studio.",
+        "<b>API-led connectivity</b>: System, Process, Experience API layers.",
+        "The <b>application network</b> vision and reuse."],
+      res: [["MuleSoft tutorial for beginners", 0], ["what is API led connectivity mulesoft", 0]] },
+    { t: "Anypoint Studio & the Mule Event", s: "Your IDE and the core data model",
+      key: ["Create a Mule project; anatomy of a <b>flow</b>, subflow and flow-ref.",
+        "The <b>Mule Event</b>: payload, attributes, variables, error.",
+        "Core components: <b>Logger</b>, <b>Set Payload</b>, <b>Set Variable</b>, <b>Transform Message</b>.",
+        "Build your first HTTP 'Hello World' flow with an <b>HTTP Listener</b>."],
+      res: [["anypoint studio tutorial for beginners", 0], ["mulesoft mule event payload attributes variables", 0]] },
+    { t: "DataWeave 2.0 — the make-or-break skill", s: "Transformation language interviewers love to test",
+      key: ["Script structure: header (<code>%dw 2.0</code>, output), body.",
+        "Core functions: <b>map, filter, reduce, pluck, groupBy, mapObject</b>.",
+        "Formats: JSON ↔ XML ↔ CSV ↔ Java; selectors &amp; the <code>++</code> operator.",
+        "Write reusable functions (<code>fun</code>) and use <code>do</code> / variables.",
+        "<b>Practice daily</b> — most senior-dev screens include a live DataWeave task."],
+      res: [["dataweave 2.0 tutorial full course", 0], ["dataweave map filter reduce examples", 0]] },
+    { t: "Routers, scopes & flow control", s: "Orchestrating logic inside a flow",
+      key: ["<b>Choice</b> router for conditional routing.",
+        "<b>Scatter-Gather</b> for parallel calls with aggregation.",
+        "<b>For Each</b> vs. <b>Parallel For Each</b>; <b>Try</b> scope.",
+        "Synchronous vs. asynchronous processing (VM queues, Async scope)."],
+      res: [["mulesoft choice scatter gather for each", 0]] },
+    { t: "Connectors & data sources", s: "Talking to the outside world",
+      key: ["<b>HTTP</b> Listener &amp; Requester; consuming REST APIs.",
+        "<b>Database</b> connector: select/insert, input parameters.",
+        "<b>File / FTP</b>, <b>Salesforce</b>, <b>JMS / Anypoint MQ / VM</b>.",
+        "Install connectors from <b>Exchange</b>; configure reconnection."],
+      res: [["mulesoft database connector tutorial", 0], ["mulesoft http requester rest api", 0]] },
+    { t: "Error handling", s: "The topic that separates juniors from seniors",
+      key: ["<b>On Error Propagate</b> vs. <b>On Error Continue</b> — know the difference cold.",
+        "<b>Error types</b> (namespace:IDENTIFIER) and matching by type.",
+        "<b>Try</b> scope vs. flow-level vs. <b>global error handler</b>.",
+        "Mapping errors to clean API responses (e.g. proper HTTP status)."],
+      res: [["mulesoft error handling on error propagate continue", 0]] },
+    { t: "API design first — RAML & Exchange", s: "Design-led development",
+      key: ["Write an API spec in <b>RAML</b> (or OAS) in Design Center.",
+        "Publish to <b>Exchange</b>; use the mocking service.",
+        "Scaffold a Mule app with <b>APIkit</b> from the spec.",
+        "Understand resources, methods, data types, examples, traits."],
+      res: [["mulesoft raml tutorial apikit", 0]] },
+    { t: "API management & policies", s: "Securing and governing APIs",
+      key: ["<b>API Manager</b>: register an API, apply policies.",
+        "Policies: <b>rate limiting</b>, spike control, <b>client-ID enforcement</b>, <b>OAuth 2.0</b>, JWT.",
+        "<b>SLA tiers</b> and contracts; <b>autodiscovery</b> to link app ↔ API.",
+        "Universal API Management &amp; Flex Gateway (conceptual)."],
+      res: [["mulesoft api manager policies tutorial", 0]] },
+    { t: "Deployment, properties & CI/CD", s: "Getting apps to production",
+      key: ["Deploy to <b>CloudHub 2.0</b>; environments &amp; workers.",
+        "<b>Property files</b> per environment; <b>secure properties</b> encryption.",
+        "<b>mule-artifact.json</b> and <b>pom.xml</b> essentials.",
+        "Maven deploy; intro to CI/CD pipelines (Runtime Fabric, on-prem)."],
+      res: [["mulesoft cloudhub deployment tutorial", 0], ["mulesoft secure properties configuration", 0]] },
+    { t: "Testing with MUnit — your QA superpower", s: "Where 10 years of testing pays off",
+      key: ["MUnit structure: <b>Behavior / Execution / Validation</b>.",
+        "<b>mock-when</b> to fake connectors; <b>assert-that</b> / assert-equals.",
+        "Coverage reports and running MUnit in CI.",
+        "<b>Interview gold:</b> connect this to your test-automation background."],
+      res: [["munit testing mulesoft tutorial", 0]] },
+    { t: "Advanced: batch, reliability & performance", s: "Senior-level depth",
+      key: ["<b>Batch Job</b> processing; <b>watermarking</b> for incremental sync.",
+        "<b>Object Store</b> for state; <b>Until Successful</b> &amp; retries.",
+        "Streaming, caching, transactions, idempotency.",
+        "Performance tuning &amp; sizing basics."],
+      res: [["mulesoft batch processing watermark tutorial", 0]] }
+  ];
+
+  var preModules = [
+    { t: "The MuleSoft value proposition", s: "The story every SC must tell fluently",
+      key: ["Articulate <b>API-led connectivity</b> to a business audience.",
+        "The <b>application network</b> and compounding reuse.",
+        "Business outcomes: speed, agility, cost reduction, self-service.",
+        "Salesforce + MuleSoft narrative (data + automation + AI)."],
+      res: [["mulesoft value proposition application network", 0], ["mulesoft for business executives overview", 0]] },
+    { t: "Discovery & qualification", s: "Listening your way to the right solution",
+      key: ["Open-ended <b>discovery questions</b> that surface pain.",
+        "Qualify with <b>MEDDIC / MEDDPICC</b>.",
+        "Map stakeholders: economic buyer, champion, technical evaluator.",
+        "Translate pain into quantified value."],
+      res: [["presales discovery questions technique", 0], ["MEDDIC sales qualification explained", 0]] },
+    { t: "Demo & storytelling skills", s: "Show value, don't feature-dump",
+      key: ["<b>Tell-Show-Tell</b> demo structure tied to their use case.",
+        "Demo the platform lifecycle: design → build → manage → secure.",
+        "Handle live questions with confidence; know when to say 'let me follow up'.",
+        "Build a compelling <b>business-value / ROI</b> narrative."],
+      res: [["how to give a great software demo presales", 0], ["mulesoft anypoint platform demo", 0]] },
+    { t: "Competitive positioning & objections", s: "Why MuleSoft, why now",
+      key: ["Position vs. <b>Boomi, Apigee, Workato, TIBCO, SnapLogic</b>.",
+        "Handle 'too expensive', 'build in-house', 'we have an ESB'.",
+        "TCO and cost-per-integration arguments.",
+        "Full-lifecycle platform &amp; governance as differentiators."],
+      res: [["mulesoft vs boomi vs apigee comparison", 0], ["handling sales objections presales", 0]] }
+  ];
+
+  var conModules = [
+    { t: "MuleSoft Catalyst methodology", s: "Delivering outcomes, not just projects",
+      key: ["Three pillars: <b>Business Outcomes, Technology Delivery, Organisational Enablement</b>.",
+        "Define and measure <b>KPIs</b> tied to business value.",
+        "Delivery playbooks and accelerators."],
+      res: [["mulesoft catalyst methodology overview", 0]] },
+    { t: "C4E — Center for Enablement", s: "Making reuse an operating model",
+      key: ["Purpose of a <b>C4E</b>: productise APIs, drive consumption.",
+        "Roles, governance and asset lifecycle.",
+        "Measuring reuse &amp; API consumption metrics."],
+      res: [["mulesoft center for enablement C4E", 0]] },
+    { t: "Solution architecture & patterns", s: "Designing the right thing",
+      key: ["API-led layering decisions; batch vs. real-time.",
+        "Orchestration vs. choreography; error, retry &amp; idempotency strategy.",
+        "Sizing, <b>HA/DR</b>, environments &amp; deployment model choice.",
+        "Non-functional requirements: security, performance, monitoring."],
+      res: [["mulesoft integration design patterns", 0], ["mulesoft solution architecture best practices", 0]] },
+    { t: "Delivery leadership & stakeholder management", s: "The consulting craft",
+      key: ["<b>Estimation</b> and scoping; running discovery workshops.",
+        "Documentation, handover and enablement of customer teams.",
+        "Managing expectations, risks and change.",
+        "Your QA background = built-in rigour on quality gates &amp; UAT."],
+      res: [["IT consulting stakeholder management skills", 0]] }
+  ];
+
+  /* ---------------- CURATED VIDEOS ---------------- */
+  /* Links open a YouTube search scoped to the creator + topic, so they always
+     resolve to that creator's best-matching current video (no dead video IDs). */
+  var curated = {
+    dev: [
+      { t: "MuleSoft 4 Full Course for Beginners", by: "Jitendra Bafna", q: "MuleSoft 4 full course Jitendra Bafna" },
+      { t: "DataWeave 2.0 Complete Playlist", by: "Jitendra Bafna", q: "DataWeave 2.0 tutorial playlist Jitendra Bafna" },
+      { t: "MuleSoft Tutorials & Real-time Scenarios", by: "Apisero", q: "MuleSoft tutorial Apisero" },
+      { t: "Official MuleSoft Developer Videos", by: "MuleSoft (Salesforce)", q: "MuleSoft official Anypoint Studio developer tutorial" },
+      { t: "MuleSoft Certified Developer Level 1 Prep", by: "Community walkthroughs", q: "MuleSoft certified developer level 1 MCD exam preparation" },
+      { t: "API-led Connectivity Explained", by: "MuleSoft", q: "API led connectivity mulesoft explained 3 layers" }
+    ],
+    pre: [
+      { t: "What is MuleSoft? Platform Overview", by: "MuleSoft (Salesforce)", q: "what is mulesoft anypoint platform overview official" },
+      { t: "Anypoint Platform Product Demo", by: "MuleSoft", q: "anypoint platform full demo mulesoft" },
+      { t: "The Application Network & Business Value", by: "MuleSoft", q: "mulesoft application network business value api strategy" },
+      { t: "How to Deliver a Winning SC Demo", by: "PreSales / Sales Engineering", q: "how to give a great presales solution engineer demo" }
+    ],
+    con: [
+      { t: "MuleSoft Catalyst Methodology", by: "MuleSoft", q: "mulesoft catalyst methodology delivery" },
+      { t: "Center for Enablement (C4E) Explained", by: "MuleSoft", q: "mulesoft center for enablement c4e explained" },
+      { t: "Integration Design Patterns & Best Practices", by: "Community architects", q: "mulesoft integration design patterns best practices architecture" },
+      { t: "Solution Architecture Walkthroughs", by: "Apisero / community", q: "mulesoft solution architecture real project walkthrough" }
+    ]
+  };
+
+  /* ---------------- MINI-PROJECTS ---------------- */
+  var projects = [
+    { lvl: 1, diff: "Starter", time: "½ day",
+      t: "Hello REST API", goal: "Build and run your first HTTP API that returns JSON — the 'Hello World' every interviewer expects you to have done.",
+      steps: ["Create a Mule project with an <b>HTTP Listener</b> on /hello.",
+        "Use <b>Transform Message</b> (DataWeave) to return { message: \"Hello, \" ++ query param name }.",
+        "Add a <b>Logger</b> and test in Postman / browser.",
+        "Run locally, then deploy to <b>CloudHub 2.0</b> trial."],
+      skills: ["HTTP Listener", "DataWeave basics", "Deployment"] },
+    { lvl: 2, diff: "Easy", time: "1 day",
+      t: "Database-backed Products API", goal: "Expose a REST API over a database — the classic CRUD integration that proves you can move data end-to-end.",
+      steps: ["Design a simple RAML spec (GET/POST /products) in <b>Design Center</b>.",
+        "Scaffold with <b>APIkit</b>.",
+        "Wire the <b>Database connector</b> (use a free cloud DB or local MySQL).",
+        "Transform DB rows → JSON with DataWeave; handle a not-found with proper 404.",
+        "Add an <b>MUnit</b> test that mocks the DB."],
+      skills: ["RAML / APIkit", "Database connector", "Error handling", "MUnit"] },
+    { lvl: 3, diff: "Intermediate", time: "2 days",
+      t: "API-led 3-layer integration", goal: "Build System → Process → Experience APIs so you can speak to reuse and layering with a real example.",
+      steps: ["Build a <b>System API</b> over your Products DB (level 2).",
+        "Build a <b>System API</b> over a public REST API (e.g. a weather or currency API via HTTP Requester).",
+        "Build a <b>Process API</b> that aggregates both with <b>Scatter-Gather</b>.",
+        "Build an <b>Experience API</b> shaping the response for a 'mobile' consumer.",
+        "Publish all specs to <b>Exchange</b>."],
+      skills: ["API-led design", "Scatter-Gather", "HTTP Requester", "Exchange"] },
+    { lvl: 4, diff: "Advanced", time: "2–3 days",
+      t: "Salesforce ↔ external sync (batch)", goal: "A resilient scheduled integration — the kind of reliability story senior interviews dig into.",
+      steps: ["Use the <b>Scheduler</b> to trigger a sync on an interval.",
+        "Read records from a source (DB or Salesforce sandbox).",
+        "Process with a <b>Batch Job</b> (input / process / on-complete).",
+        "Implement a <b>watermark</b> in <b>Object Store</b> for incremental sync.",
+        "Add reconnection strategy + <b>Until Successful</b> for transient failures."],
+      skills: ["Batch processing", "Watermarking", "Object Store", "Reliability"] },
+    { lvl: 5, diff: "Portfolio", time: "3–4 days",
+      t: "Secured, tested & CI/CD-deployed API", goal: "Production-grade polish that makes your portfolio stand out — and gives you a full lifecycle story.",
+      steps: ["Take any earlier API and register it in <b>API Manager</b>.",
+        "Apply <b>client-ID enforcement</b> + <b>rate limiting</b> policies; set an SLA tier.",
+        "Externalise config and encrypt secrets with <b>secure properties</b>.",
+        "Reach high <b>MUnit coverage</b>; wire a CI pipeline (GitHub Actions / Jenkins) that runs tests + deploys via Maven.",
+        "Write a README explaining architecture, trade-offs and how to run it."],
+      skills: ["API Manager & policies", "Secure properties", "MUnit coverage", "CI/CD"] }
+  ];
+
+  /* ---------------- FLASHCARDS ---------------- */
+  var flashcards = [
+    { cat: "Core", q: "What are the parts of a Mule Message?", a: "<b>Payload</b> (the data) + <b>Attributes</b> (metadata like HTTP headers). Together with <b>variables</b> they form the Mule Event." },
+    { cat: "Core", q: "What is a subflow vs a flow?", a: "A <b>flow</b> can have its own source & error handling and runs in its own processing scope. A <b>subflow</b> has no source/error handling and runs in the <b>caller's</b> context (synchronous, inherits the transaction)." },
+    { cat: "DataWeave", q: "map vs mapObject", a: "<b>map</b> iterates an <b>array</b> → returns an array. <b>mapObject</b> iterates an <b>object's</b> key/value pairs → returns an object." },
+    { cat: "DataWeave", q: "What does reduce do?", a: "Collapses an array into a single accumulated value — e.g. a sum, a concatenated string, or a built-up object. Takes an accumulator and each item." },
+    { cat: "DataWeave", q: "What is pluck used for?", a: "Turns an <b>object</b> into an <b>array</b> by iterating its keys/values — handy for converting a keyed object into a list you can map over." },
+    { cat: "DataWeave", q: "The ++ operator", a: "<b>Concatenates</b> — arrays, objects or strings. e.g. [1,2] ++ [3] → [1,2,3]; {a:1} ++ {b:2} → {a:1,b:2}." },
+    { cat: "Errors", q: "On Error Propagate vs Continue", a: "<b>Propagate</b>: run handler then <b>re-throw</b> → flow FAILS, transaction rolls back. <b>Continue</b>: run handler → flow SUCCEEDS with the handler's result." },
+    { cat: "Errors", q: "What format is a Mule error type?", a: "<b>NAMESPACE:IDENTIFIER</b>, e.g. HTTP:NOT_FOUND, DB:CONNECTIVITY, MULE:EXPRESSION." },
+    { cat: "API-led", q: "The three API-led layers", a: "<b>System</b> (unlock backends), <b>Process</b> (orchestrate business logic), <b>Experience</b> (reshape per channel). Goal: decouple + reuse." },
+    { cat: "API-led", q: "What is the application network?", a: "The web of reusable APIs an org builds over time so each new project <b>consumes</b> existing assets rather than rebuilding — delivery gets faster as it grows." },
+    { cat: "Flow control", q: "Scatter-Gather vs Parallel For Each", a: "<b>Scatter-Gather</b>: run a fixed set of <b>different</b> routes in parallel, aggregate all. <b>Parallel For Each</b>: process a <b>collection</b> in concurrent batches." },
+    { cat: "Flow control", q: "What does the Choice router do?", a: "Conditional <b>if / else-if / else</b> routing — sends the event down the first route whose expression is true." },
+    { cat: "Deployment", q: "CloudHub 2.0 vs Runtime Fabric", a: "<b>CloudHub 2.0</b>: MuleSoft-managed iPaaS, fastest to run. <b>Runtime Fabric</b>: run on <b>your own</b> cloud/Kubernetes for residency/control." },
+    { cat: "Deployment", q: "What is Autodiscovery?", a: "Links a deployed Mule app to its API definition in <b>API Manager</b> so policies apply to the running app." },
+    { cat: "API mgmt", q: "Name four common API policies", a: "<b>Rate limiting</b>, <b>spike control</b>, <b>client-ID enforcement</b>, <b>OAuth 2.0 / JWT validation</b>. (Also IP allowlist, CORS.)" },
+    { cat: "API mgmt", q: "RAML vs OAS", a: "Both are API <b>specification</b> languages for design-first APIs. MuleSoft historically favours <b>RAML</b>; it fully supports <b>OAS</b> (OpenAPI) too." },
+    { cat: "Testing", q: "The three MUnit phases", a: "<b>Behavior</b> (set up mocks), <b>Execution</b> (run the flow), <b>Validation</b> (assert-that / assert-equals)." },
+    { cat: "Testing", q: "How do you fake a connector in MUnit?", a: "With <b>mock-when</b> — it intercepts a processor and returns a canned response so tests are deterministic and don't hit real systems." },
+    { cat: "Reliability", q: "What is a watermark?", a: "A stored value marking the <b>last successfully processed</b> record (e.g. a timestamp/ID) so the next run only picks up new data — used for incremental sync, often kept in <b>Object Store</b>." },
+    { cat: "Reliability", q: "What is Until Successful?", a: "A scope that <b>retries</b> its processors on failure up to a configured count/interval before giving up — for transient errors." },
+    { cat: "Config", q: "What is mule-artifact.json?", a: "The app <b>descriptor</b>: minimum Mule runtime version, secure properties, and which resources are exported." },
+    { cat: "Config", q: "How are secrets protected?", a: "With the <b>Secure Properties</b> module — sensitive values are encrypted and decrypted at runtime with a key, never stored in plain text." },
+    { cat: "Delivery", q: "What is a C4E?", a: "<b>Center for Enablement</b> — an operating model that treats APIs as reusable <b>products</b> and drives consumption/reuse across teams." },
+    { cat: "Delivery", q: "The three Catalyst pillars", a: "<b>Business Outcomes</b>, <b>Technology Delivery</b>, and <b>Organisational Enablement</b> — deliver measurable value and make the customer self-sufficient." }
+  ];
+
+  /* ---------------- INTERVIEW Q&A ---------------- */
+  var qa = [
+    { roles:["dev"], q:"What is the difference between On Error Continue and On Error Propagate?",
+      a:"<p><b>On Error Propagate</b> executes its error-handling logic and then <b>re-throws</b> the error to the parent flow — the flow is considered to have <b>failed</b>, and any transaction is rolled back. <b>On Error Continue</b> executes its logic and then treats the flow as <b>successful</b>, returning the result of the error handler as the flow's output.</p><h5>How to make it land</h5><p>\"I choose <em>Continue</em> when I can recover gracefully — say, return a default or a cached value — and <em>Propagate</em> when the caller must know it failed, like returning a proper 4xx/5xx from an API. As a former tester, I always design the error paths as deliberately as the happy path.\"</p>" },
+    { roles:["dev"], q:"Explain API-led connectivity and its three layers.",
+      a:"<p>It's an architectural approach that structures integrations into three reusable layers:</p><ul><li><b>System APIs</b> unlock backend systems (Salesforce, SAP, databases) and hide their complexity.</li><li><b>Process APIs</b> orchestrate and combine data across systems to implement business processes.</li><li><b>Experience APIs</b> reshape data for a specific channel or consumer (mobile app, web, partner).</li></ul><p>The payoff is <b>decoupling and reuse</b> — a System API built once is reused by many process/experience APIs, forming an application network.</p>" },
+    { roles:["dev"], q:"What is a Mule Event and what does it contain?",
+      a:"<p>A Mule Event is the object that travels through a flow. It contains the <b>Message</b> — which is <b>payload</b> (the main data) plus <b>attributes</b> (metadata like HTTP headers/query params) — and <b>variables</b> (data you set and reuse across the flow). Inside error handlers, it also exposes the <b>error</b> object.</p>" },
+    { roles:["dev"], q:"How do map, filter and reduce differ in DataWeave?",
+      a:"<ul><li><b>map</b> transforms every element of an array and returns a new array of the same size.</li><li><b>filter</b> returns only the elements that satisfy a condition.</li><li><b>reduce</b> collapses an array into a single accumulated value (sum, concatenation, object).</li></ul><p>Expect a live coding task — practise writing these by hand, plus <code>groupBy</code>, <code>pluck</code> and <code>mapObject</code>.</p>" },
+    { roles:["dev"], q:"Scatter-Gather vs. Parallel For Each — when do you use each?",
+      a:"<p><b>Scatter-Gather</b> runs a fixed set of <b>different</b> routes in parallel and aggregates all their results (e.g. call three systems at once). <b>Parallel For Each</b> iterates over a <b>collection</b>, processing batches concurrently. Use Scatter-Gather for parallel distinct calls; use Parallel For Each to speed up processing of many similar items.</p>" },
+    { roles:["dev","con"], q:"How would you secure a MuleSoft API?",
+      a:"<p>Layer it: apply <b>policies in API Manager</b> — client-ID enforcement, <b>OAuth 2.0</b>/JWT validation, rate limiting and spike control; use <b>HTTPS/TLS</b>; store secrets with <b>secure properties</b>; and put a gateway (Flex Gateway) in front. I'd also enforce schema validation and least-privilege connector credentials.</p><h5>Consultant angle</h5><p>Tie it to governance: consistent policies across all APIs via Universal API Management, not per-project security.</p>" },
+    { roles:["dev"], q:"How do you test Mule applications?",
+      a:"<p>With <b>MUnit</b>. I structure tests as <b>Behavior</b> (set up mocks with <code>mock-when</code>), <b>Execution</b> (call the flow), and <b>Validation</b> (<code>assert-that</code>/assert-equals). I mock external connectors so tests are deterministic, track <b>coverage</b>, and run MUnit in the CI pipeline.</p><h5>Your edge</h5><p>\"Coming from 10 years in testing, I treat test design as a first-class deliverable — negative cases, boundary data and coverage targets, not an afterthought.\"</p>" },
+    { roles:["dev","con"], q:"CloudHub vs. Runtime Fabric vs. customer-hosted — how do you choose?",
+      a:"<ul><li><b>CloudHub 2.0</b>: MuleSoft-managed, fastest to stand up, less infra control — great default for cloud-first customers.</li><li><b>Runtime Fabric</b>: run on your own cloud/Kubernetes when you need data residency or to use existing infra.</li><li><b>Customer-hosted</b>: on-prem runtimes for strict control/legacy connectivity.</li></ul><p>Decision drivers: data residency, security posture, existing infra, ops maturity and cost.</p>" },
+    { roles:["pre"], q:"Pitch MuleSoft's value to a CIO in two minutes.",
+      a:"<p>\"Your teams spend most of their integration effort rebuilding the same connections. MuleSoft lets you expose every system as a <b>reusable API</b>, so you build an <b>application network</b>: the first project delivers value, and every project after it reuses those assets — so you get <b>faster over time</b>, not just once. It's a single platform to design, build, secure and govern everything, which means less risk and lower total cost as you scale. And because it's part of Salesforce, your data, automation and AI strategy line up.\"</p><h5>Tip</h5><p>Lead with <b>their</b> pain and a metric; keep it business-first, technology-second.</p>" },
+    { roles:["pre"], q:"A prospect says 'this is too expensive.' How do you respond?",
+      a:"<p>Reframe from price to <b>total cost and value</b>: \"Compared to what? Let's include the fully-loaded cost of building and <em>maintaining</em> integrations by hand, and the revenue impact of slower delivery. With reuse, cost-per-integration drops as adoption grows. Let me build a simple ROI view with your numbers so we're comparing outcomes, not list prices.\"</p><p>Never get defensive — get curious, quantify, and co-build the business case.</p>" },
+    { roles:["pre"], q:"How is MuleSoft different from Boomi or Apigee?",
+      a:"<p>\"MuleSoft is a single platform that spans <b>full-lifecycle API management and integration</b> — design, build, deploy, secure and govern. It shines where you need enterprise-grade reuse, an application-network strategy and deep Salesforce alignment. Lighter iPaaS tools can be quicker for simple automations, but tend to fragment as you scale. The right answer depends on your goals — which is exactly what I'd love to explore with a short discovery.\"</p><h5>Tip</h5><p>Stay respectful of competitors; win on fit and strategy, not by trash-talking.</p>" },
+    { roles:["pre","con"], q:"How do you run a discovery call?",
+      a:"<p>I prepare a hypothesis, then <b>listen more than I talk</b>. I ask open questions to surface pain (\"how long does a typical integration take today?\"), quantify impact (\"what does a delayed launch cost?\"), and map the decision using <b>MEDDIC</b> — metrics, economic buyer, decision criteria/process, pain, champion. I close by playing back what I heard and agreeing next steps.</p>" },
+    { roles:["con"], q:"What is the MuleSoft Catalyst methodology?",
+      a:"<p>Catalyst is MuleSoft's delivery approach built on three pillars: <b>Business Outcomes</b> (define and measure KPIs tied to value), <b>Technology Delivery</b> (deliver via reusable, API-led assets and accelerators), and <b>Organisational Enablement</b> (stand up a C4E and upskill teams so the customer sustains it). The point is delivering measurable outcomes and self-sufficiency, not just shipping code.</p>" },
+    { roles:["con"], q:"What is a C4E and why does it matter?",
+      a:"<p>A <b>Center for Enablement</b> is an operating model that treats APIs as products — curating, publishing and promoting reusable assets so teams across the business <b>consume rather than rebuild</b>. It matters because reuse is where the ROI compounds. As a consultant I help establish its roles, governance and consumption metrics.</p>" },
+    { roles:["con"], q:"How do you approach a new integration solution design?",
+      a:"<p>Start with <b>outcomes and NFRs</b>, not components: understand the business goal, data volumes, latency and security needs. Then choose patterns — API-led layering, real-time vs. <b>batch</b>, orchestration vs. choreography — and design the <b>error, retry and idempotency</b> strategy. Decide the deployment model (CloudHub/RTF/on-prem), plan for HA/DR, monitoring and CI/CD, and document trade-offs so the customer can make informed decisions.</p>" },
+    { roles:["con","pre"], q:"How do you handle a customer with unrealistic expectations?",
+      a:"<p>Acknowledge the goal, then bring <b>evidence and options</b>: present the trade-offs (scope vs. time vs. quality), quantify the risk, and propose a phased approach with a quick win first. I manage expectations proactively with clear milestones and regular check-ins — the same discipline I used running test cycles and quality gates.</p>" },
+    { roles:["dev","pre","con"], q:"You have a career gap and no MuleSoft production experience yet. Why should we hire you?",
+      a:"<p>Own it with confidence: \"I bring 10 years of software quality expertise — I understand systems, requirements, edge cases and how software fails, which makes me a fast, careful integration builder. I've gone deep on MuleSoft: I can build API-led flows, write DataWeave, handle errors and test with MUnit. My testing background is a genuine advantage in integration work, where reliability is everything. The gap gave me focus, and I've used it to retrain deliberately for exactly this role.\"</p><h5>Why this works</h5><p>It reframes the gap as focus, converts testing into a differentiator, and shows concrete MuleSoft capability. Practise saying it until it's calm and natural.</p>" },
+    { roles:["dev"], q:"What is DataWeave and where is it used in Mule 4?",
+      a:"<p>DataWeave is MuleSoft's functional <b>transformation language</b>. In Mule 4 it's used everywhere — not just in the Transform Message component, but in <b>any field</b> that accepts an expression (conditions in Choice, logger messages, connector parameters). It transforms data between formats (JSON, XML, CSV, Java) and supports functions, variables and reusable modules.</p>" }
+  ];
+
+  /* ---------------- RENDER MODULES ---------------- */
+  var STORE_KEY = "savi_mulesoft_progress_v1";
+  var progress = {};
+  try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) { progress = {}; }
+
+  function saveProgress() { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) {} }
+
+  function renderModules(containerId, list, prefix) {
+    var host = document.getElementById(containerId);
+    var html = "";
+    list.forEach(function (m, i) {
+      var id = prefix + "-" + i;
+      var checked = progress[id] ? "checked" : "";
+      var resHtml = "";
+      if (m.res && m.res.length) {
+        resHtml = '<h4>Watch &amp; learn</h4><div class="res">' +
+          m.res.map(function (r) { return '<a href="' + yt(r[0]) + '" target="_blank" rel="noopener">' + r[0].replace(/\b\w/g, function(c){return c.toUpperCase();}) + '</a>'; }).join("") +
+          '</div>';
+      }
+      html +=
+        '<div class="module" data-id="' + id + '">' +
+          '<div class="m-head">' +
+            '<span class="m-num">' + (i + 1) + '</span>' +
+            '<div class="m-title">' + m.t + '<small>' + m.s + '</small></div>' +
+            '<label class="check" title="Mark complete" onclick="event.stopPropagation()">' +
+              '<input type="checkbox" data-check="' + id + '" ' + checked + '>' +
+            '</label>' +
+            '<span class="m-chev">▶</span>' +
+          '</div>' +
+          '<div class="m-body">' +
+            '<h4>Key concepts to master</h4><ul>' +
+              m.key.map(function (k) { return "<li>" + k + "</li>"; }).join("") +
+            '</ul>' + resHtml +
+          '</div>' +
+        '</div>';
+    });
+    host.innerHTML = html;
+  }
+
+  renderModules("devModules", devModules, "dev");
+  renderModules("preModules", preModules, "pre");
+  renderModules("conModules", conModules, "con");
+
+  /* ---------------- SHUFFLE HELPER ---------------- */
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  /* ---------------- RENDER CURATED VIDEOS ---------------- */
+  function renderCurated(id, list) {
+    document.getElementById(id).innerHTML = list.map(function (v) {
+      return '<a class="cvid" href="' + yt(v.q) + '" target="_blank" rel="noopener">' +
+        '<span class="play">▶</span>' +
+        '<span><span class="ct">' + v.t + '</span><span class="cby">by <b>' + v.by + '</b></span></span>' +
+      '</a>';
+    }).join("");
+  }
+  renderCurated("devCurated", curated.dev);
+  renderCurated("preCurated", curated.pre);
+  renderCurated("conCurated", curated.con);
+
+  /* ---------------- RENDER PROJECTS ---------------- */
+  function renderProjects() {
+    document.getElementById("projGrid").innerHTML = projects.map(function (p, i) {
+      var id = "proj-" + i;
+      var checked = progress[id] ? "checked" : "";
+      return '<div class="pcard">' +
+        '<div class="p-top">' +
+          '<span class="p-badge lvl-' + p.lvl + '">' + p.lvl + '</span>' +
+          '<div style="flex:1">' +
+            '<h3>' + p.t + '</h3>' +
+            '<div class="p-meta"><span class="p-chip diff">' + p.diff + '</span><span class="p-chip">⏱ ' + p.time + '</span></div>' +
+            '<p class="p-goal">' + p.goal + '</p>' +
+          '</div>' +
+          '<label class="check p-done" title="Mark project complete" onclick="event.stopPropagation()"><input type="checkbox" data-check="' + id + '" ' + checked + '></label>' +
+        '</div>' +
+        '<div class="p-body">' +
+          '<h4>Build steps</h4><ol>' + p.steps.map(function (s) { return "<li>" + s + "</li>"; }).join("") + '</ol>' +
+          '<h4>Skills you\'ll demonstrate</h4><div class="p-skills">' + p.skills.map(function (s) { return "<span>" + s + "</span>"; }).join("") + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+  renderProjects();
+
+  /* ---------------- RENDER FLASHCARDS ---------------- */
+  var fcData = flashcards.slice();
+  function renderFlashcards() {
+    document.getElementById("flashGrid").innerHTML = fcData.map(function (c) {
+      return '<button type="button" class="flashcard">' +
+        '<div class="fc-inner">' +
+          '<div class="fc-front"><span class="fc-cat">' + c.cat + '</span><div class="fc-q">' + c.q + '</div><span class="fc-flip-hint">Tap to reveal ↻</span></div>' +
+          '<div class="fc-back"><span class="fc-cat">' + c.cat + '</span><div class="fc-a">' + c.a + '</div><span class="fc-flip-hint">Tap to flip back ↻</span></div>' +
+        '</div>' +
+      '</button>';
+    }).join("");
+  }
+  renderFlashcards();
+  document.getElementById("flashGrid").addEventListener("click", function (e) {
+    var card = e.target.closest(".flashcard");
+    if (card) card.classList.toggle("flipped");
+  });
+  document.getElementById("fcPrint").addEventListener("click", function () { window.print(); });
+  document.getElementById("fcShuffle").addEventListener("click", function () { shuffle(fcData); renderFlashcards(); });
+  document.getElementById("fcFlipAll").addEventListener("click", function () {
+    var cards = document.querySelectorAll("#flashGrid .flashcard");
+    var anyUnflipped = Array.prototype.some.call(cards, function (c) { return !c.classList.contains("flipped"); });
+    cards.forEach(function (c) { c.classList.toggle("flipped", anyUnflipped); });
+  });
+
+  /* ---------------- MOCK INTERVIEW SIMULATOR ---------------- */
+  var MK_LABEL = { dev: "Senior Developer", pre: "PreSales Consultant", con: "Consultant" };
+  var MK_CLASS = { dev: "dev", pre: "pre", con: "con" };
+  var mock = { role: "dev", timed: true, pool: [], idx: 0, results: [], timerId: null, remaining: 90 };
+
+  document.getElementById("mockRoles").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    this.querySelectorAll("button").forEach(function (x) { x.classList.remove("sel"); });
+    b.classList.add("sel"); mock.role = b.getAttribute("data-role");
+  });
+
+  function mkShow(which) {
+    document.getElementById("mockSetup").style.display = which === "setup" ? "block" : "none";
+    document.getElementById("mockLive").style.display = which === "live" ? "block" : "none";
+    document.getElementById("mockDone").style.display = which === "done" ? "block" : "none";
+  }
+
+  function fmt(s) { var m = Math.floor(s / 60), ss = s % 60; return m + ":" + (ss < 10 ? "0" : "") + ss; }
+  function clearTimer() { if (mock.timerId) { clearInterval(mock.timerId); mock.timerId = null; } }
+  function startTimer() {
+    clearTimer();
+    var el = document.getElementById("mTimer");
+    el.style.display = mock.timed ? "" : "none";
+    if (!mock.timed) return;
+    mock.remaining = 90; el.className = "m-timer"; el.textContent = fmt(90);
+    mock.timerId = setInterval(function () {
+      mock.remaining--;
+      el.textContent = fmt(Math.max(0, mock.remaining));
+      if (mock.remaining <= 10) el.className = "m-timer crit";
+      else if (mock.remaining <= 30) el.className = "m-timer warn";
+      if (mock.remaining <= 0) { clearTimer(); revealMock(); }
+    }, 1000);
+  }
+
+  document.getElementById("mockStart").addEventListener("click", function () {
+    mock.timed = document.getElementById("mockTimer").checked;
+    var pool = qa.filter(function (item) { return mock.role === "all" || item.roles.indexOf(mock.role) !== -1; });
+    pool = shuffle(pool.slice());
+    mock.pool = pool.slice(0, Math.min(6, pool.length));
+    mock.idx = 0; mock.results = [];
+    mkShow("live"); renderMockQ();
+  });
+
+  function renderMockQ() {
+    var item = mock.pool[mock.idx];
+    document.getElementById("mCount").textContent = "Question " + (mock.idx + 1) + " of " + mock.pool.length;
+    document.getElementById("mFill").style.width = (mock.idx / mock.pool.length * 100) + "%";
+    var r = mock.role === "all" ? item.roles[0] : mock.role;
+    var pill = document.getElementById("mRolePill");
+    pill.className = "rpill " + MK_CLASS[r]; pill.textContent = MK_LABEL[r];
+    document.getElementById("mQ").textContent = item.q;
+    var ans = document.getElementById("mA");
+    ans.innerHTML = "<h5>Model answer</h5>" + item.a; ans.classList.remove("show");
+    document.getElementById("mReveal").style.display = "";
+    document.getElementById("mRate").classList.remove("show");
+    startTimer();
+  }
+
+  function revealMock() {
+    clearTimer();
+    document.getElementById("mA").classList.add("show");
+    document.getElementById("mReveal").style.display = "none";
+    document.getElementById("mRate").classList.add("show");
+  }
+  document.getElementById("mReveal").addEventListener("click", revealMock);
+
+  document.getElementById("mRate").addEventListener("click", function (e) {
+    var b = e.target.closest(".rate-btn"); if (!b) return;
+    mock.results.push({ q: mock.pool[mock.idx].q, rating: b.getAttribute("data-r") });
+    mock.idx++;
+    if (mock.idx >= mock.pool.length) finishMock();
+    else renderMockQ();
+  });
+  document.getElementById("mQuit").addEventListener("click", function () { clearTimer(); finishMock(); });
+
+  function finishMock() {
+    clearTimer();
+    mkShow("done");
+    var got = 0, part = 0, miss = 0;
+    mock.results.forEach(function (r) { if (r.rating === "got") got++; else if (r.rating === "part") part++; else miss++; });
+    var answered = mock.results.length;
+    var scorePct = answered ? Math.round((got + part * 0.5) / answered * 100) : 0;
+    document.getElementById("mScore").innerHTML = got + '<small>/' + answered + '</small>';
+    var verdict;
+    if (!answered) verdict = "Ended before answering — jump back in when you're ready.";
+    else if (scorePct >= 80) verdict = "Interview-ready 🎯";
+    else if (scorePct >= 55) verdict = "Solid — tighten a few answers 💪";
+    else verdict = "Keep drilling — you've got this 📚";
+    document.getElementById("mVerdict").textContent = verdict;
+    document.getElementById("mBreakdown").textContent = answered
+      ? "Nailed " + got + " · Partial " + part + " · Missed " + miss + "  (weighted score " + scorePct + "%)"
+      : "";
+    var weak = mock.results.filter(function (r) { return r.rating !== "got"; });
+    var rev = document.getElementById("mRevisit");
+    if (!answered) rev.innerHTML = "";
+    else if (weak.length) rev.innerHTML = '<h4>Revisit these before your real interview</h4><ul>' + weak.map(function (r) { return "<li>" + r.q + "</li>"; }).join("") + '</ul>';
+    else rev.innerHTML = '<h4 style="color:var(--good)">Clean sweep — every answer nailed. 🙌</h4>';
+  }
+
+  document.getElementById("mAgain").addEventListener("click", function () { clearTimer(); mkShow("setup"); });
+  document.getElementById("mReview").addEventListener("click", function () { showView("interview"); });
+
+  /* module open/close + checkbox */
+  document.addEventListener("click", function (e) {
+    var head = e.target.closest(".m-head");
+    if (head && !e.target.closest(".check")) {
+      head.parentElement.classList.toggle("open");
+    }
+  });
+  document.addEventListener("change", function (e) {
+    var cb = e.target.closest("input[data-check]");
+    if (cb) {
+      var id = cb.getAttribute("data-check");
+      if (cb.checked) progress[id] = 1; else delete progress[id];
+      saveProgress();
+      updateProgress();
+    }
+  });
+
+  /* ---------------- PROGRESS RING ---------------- */
+  var totals = { dev: devModules.length, pre: preModules.length, con: conModules.length, proj: projects.length };
+  function countDone(prefix) {
+    var n = 0;
+    for (var k in progress) { if (progress[k] && k.indexOf(prefix + "-") === 0) n++; }
+    return n;
+  }
+  function updateProgress() {
+    var d = countDone("dev"), p = countDone("pre"), c = countDone("con"), j = countDone("proj");
+    var done = d + p + c + j, total = totals.dev + totals.pre + totals.con + totals.proj;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    document.getElementById("pctNum").textContent = pct;
+    var circ = 465;
+    document.getElementById("ringFill").style.strokeDashoffset = circ - (circ * pct / 100);
+    document.getElementById("lgDev").textContent = d + " / " + totals.dev;
+    document.getElementById("lgPre").textContent = p + " / " + totals.pre;
+    document.getElementById("lgCon").textContent = c + " / " + totals.con;
+    document.getElementById("lgProj").textContent = j + " / " + totals.proj;
+  }
+  updateProgress();
+
+  /* ---------------- RENDER Q&A ---------------- */
+  var roleLabel = { dev: "Senior Dev", pre: "PreSales", con: "Consultant" };
+  var roleClass = { dev: "dev", pre: "pre", con: "con" };
+  function renderQA() {
+    var host = document.getElementById("qaList");
+    host.innerHTML = qa.map(function (item, i) {
+      var pills = item.roles.map(function (r) {
+        return '<span class="rpill ' + roleClass[r] + '">' + roleLabel[r] + '</span>';
+      }).join("");
+      return '<div class="qa" data-roles="' + item.roles.join(",") + '">' +
+          '<button aria-expanded="false">' +
+            '<div style="flex:1"><div class="q">' + item.q + '</div><div class="roles">' + pills + '</div></div>' +
+            '<span class="plus">+</span>' +
+          '</button>' +
+          '<div class="ans"><h5>Suggested response</h5>' + item.a + '</div>' +
+        '</div>';
+    }).join("");
+  }
+  renderQA();
+
+  document.getElementById("qaList").addEventListener("click", function (e) {
+    var btn = e.target.closest(".qa > button");
+    if (!btn) return;
+    var card = btn.parentElement;
+    var open = card.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  /* Q&A filters */
+  document.getElementById("qaFilters").addEventListener("click", function (e) {
+    var btn = e.target.closest("button");
+    if (!btn) return;
+    var role = btn.getAttribute("data-role");
+    this.querySelectorAll("button").forEach(function (b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    document.querySelectorAll("#qaList .qa").forEach(function (card) {
+      var roles = card.getAttribute("data-roles").split(",");
+      card.hidden = !(role === "all" || roles.indexOf(role) !== -1);
+    });
+  });
+
+  /* ---------------- NAV / TABS ---------------- */
+  function showView(v) {
+    document.querySelectorAll("section.view").forEach(function (s) { s.classList.toggle("active", s.id === v); });
+    document.querySelectorAll("#tabs button").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-view") === v); });
+    var sel = document.getElementById("mobileNav"); if (sel.value !== v) sel.value = v;
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+  document.getElementById("tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (b) showView(b.getAttribute("data-view"));
+  });
+  document.getElementById("mobileNav").addEventListener("change", function () { showView(this.value); });
+  document.querySelectorAll("[data-goto]").forEach(function (el) {
+    function go() { showView(el.getAttribute("data-goto")); }
+    el.addEventListener("click", go);
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+
+  /* reset */
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    progress = {}; saveProgress();
+    document.querySelectorAll("input[data-check]").forEach(function (c) { c.checked = false; });
+    updateProgress();
+  });
+})();
+</script>
